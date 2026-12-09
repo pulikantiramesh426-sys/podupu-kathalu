@@ -697,8 +697,6 @@
         </div>
     </div>
 
-    <!-- AdMob Banner Placeholder -->
-    <div class="ad-space">📢 Google AdMob Banner యాడ్ స్థలం</div>
 
     <!-- Bottom Navigation -->
     <nav class="bottom-nav">
@@ -861,10 +859,11 @@
 
         function shareDaily() {
             const text = `💡 నేటి తెలుగు పొడుపు కథ:\n\n"${dailyItem.q}"\n\nదీని సమాధానం మీకు తెలుసా?`;
-            window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(text), "_blank");
-        }
+            function shareDaily() {
+  const text = `💡 నేటి తెలుగు పొడుపు కథ:\n\n"${dailyItem.q}"\n\nమీకు సమాధానం తెలుసా?`;
+  window.location.href = "whatsapp://send?text=" + encodeURIComponent(text);
+}
 
-        // Daily Bonus
         function checkBonusStatus() {
             const today = new Date().toDateString();
             const btn = document.getElementById("bonus-btn");
@@ -984,54 +983,50 @@
         }
 
         function nextRiddle() {
-            currentIndex = (currentIndex + 1) % currentList.length;
-            viewsSinceAd++;
-            if (viewsSinceAd >= 5) {
-                viewsSinceAd = 0;
-                showInterstitialDemo();
-            }
-            loadRiddle();
-        }
+  currentIndex = (currentIndex + 1) % currentList.length;
+  loadRiddle();
+}
 
-        function prevRiddle() {
-            currentIndex = (currentIndex - 1 + currentList.length) % currentList.length;
-            loadRiddle();
-        }
+function prevRiddle() {
+  currentIndex = (currentIndex - 1 + currentList.length) % currentList.length;
+  loadRiddle();
+}
 
-        function toggleFavorite() {
-            const id = currentList[currentIndex].id;
-            if (favorites.includes(id)) favorites = favorites.filter(f => f !== id);
-            else favorites.push(id);
-            localStorage.setItem("pk_favs", JSON.stringify(favorites));
-            document.getElementById("fav-btn").innerText = favorites.includes(id) ? "❤️" : "🤍";
-            playTone(600);
-        }
+function toggleFavorite() {
+  const id = currentList[currentIndex].id;
+  if (favorites.includes(id)) favorites = favorites.filter(f => f !== id);
+  else favorites.push(id);
+  localStorage.setItem("pk_favs", JSON.stringify(favorites));
+  document.getElementById("fav-btn").innerText = favorites.includes(id) ? "❤️" : "🤍";
+  playTone(600);
+}
 
-        function renderFavorites() {
-            const list = document.getElementById("fav-list");
-            const items = riddles.filter(r => favorites.includes(r.id));
-            if (!items.length) {
-                list.innerHTML = `<div class="fav-item" style="text-align:center;"><p>ఇంకా ఏ కథలను ❤️ సేవ్ చేయలేదు.</p></div>`;
-                return;
-            }
-            list.innerHTML = items.map(r => `
-                <div class="fav-item">
-                    <p>${r.q}</p>
-                    <small>✅ ${r.a}</small>
-                </div>
-            `).join("");
-        }
+function renderFavorites() {
+  const list = document.getElementById("fav-list");
+  const items = riddles.filter(r => favorites.includes(r.id));
+  if (!items.length) {
+    list.innerHTML = `<div class="fav-item" style="text-align:center;"><p>ఇంకా ఏ కథను ❤️ సేవ్ చేయలేదు.</p></div>`;
+    return;
+  }
+  list.innerHTML = items.map(r => `
+    <div class="fav-item">
+      <p>${r.q}</p>
+      <small>✅ ${r.a}</small>
+    </div>
+  `).join("");
+}
 
-        function shareWhatsApp() {
-            const item = currentList[currentIndex];
-            const text = `💡 తెలుగు పొడుపు కథ:\n\n"${item.q}"\n\nసమాధానం చెప్పగలరా?`;
-            window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(text), "_blank");
-        }
+function shareWhatsApp() {
+  const item = currentList[currentIndex];
+  const text = `💡 తెలుగు పొడుపు కథ:\n\n"${item.q}"\n\nసమాధానం చెప్పగలరా?`;
+  window.location.href = "whatsapp://send?text=" + encodeURIComponent(text);
+}
 
-        function shareApp() {
-            const text = `👑 తెలుగు పొడుపు కథలు ఆడండి, మీ మెదడుకు పదును పెట్టండి! ${window.location.href}`;
-            window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(text), "_blank");
-        }
+function shareApp() {
+  const text = `🥳 తెలుగు పొడుపు కథలు ఆడండి, మీ మెదడుకు పదును పెట్టండి! https://pulikantiramesh426-sys.github.io/podupu-kathalu/`;
+  window.location.href = "whatsapp://send?text=" + encodeURIComponent(text);
+}
+
 
         // Quiz Mode
         function startQuiz() {
