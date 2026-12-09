@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>తెలుగు పొడుపు కథలు - Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --card-2: #0b1222;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+            --accent: #fbbf24;
+            --primary: #6366f1;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        body.light {
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --card-2: #f1f5f9;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: rgba(15, 23, 42, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans Telugu', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding-bottom: 115px;
+            transition: background 0.25s, color 0.25s;
+        }
+
+        .screen {
+            display: none;
+            padding: 16px;
+            max-width: 480px;
+            margin: 0 auto;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .screen.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+            cursor: pointer;
+        }
+
+        .welcome { font-size: 12px; color: var(--muted); }
+        .app-name { font-size: 18px; font-weight: 800; }
+
+        .stats { display: flex; gap: 8px; }
+        .pill {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .pill.coins { color: #f59e0b; border-color: rgba(245, 158, 11, 0.4); }
+
+        /* Search Bar */
+        .search-wrap {
+            position: relative;
+            margin-bottom: 14px;
+        }
+        .search-input {
+            width: 100%;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 11px 16px 11px 40px;
+            border-radius: 14px;
+            font-size: 14px;
+            outline: none;
+        }
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 15px;
+            color: var(--muted);
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            background: linear-gradient(135deg, #6366f1, #4f46e5, #3730a3);
+            color: #fff;
+            border-radius: 20px;
+            padding: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.35);
+            margin-bottom: 14px;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .hero-content h2 { font-size: 20px; margin: 6px 0 4px; }
+        .hero-content p { font-size: 12px; color: #e0e7ff; margin-bottom: 12px; max-width: 210px; }
+
+        .play-now-btn {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #0f172a;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .hero-icon { font-size: 52px; }
+
+        /* Daily Bonus Bar */
+        .bonus-bar {
+            background: var(--card);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            border-radius: 16px;
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .bonus-bar span { font-size: 13px; font-weight: 700; }
+        .bonus-btn {
+            background: #f59e0b;
+            color: #0f172a;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .bonus-btn:disabled { background: #475569; color: #cbd5e1; cursor: default; }
+
+        /* Daily Riddle Card */
+        .daily-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 15px;
+            margin-bottom: 18px;
+        }
+        .daily-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 700;
+            color: #f59e0b;
+            margin-bottom: 8px;
+        }
+        .daily-q { font-size: 15px; font-weight: 600; line-height: 1.5; margin-bottom: 10px; }
+        .daily-ans {
+            display: none;
+            background: rgba(16, 185, 129, 0.15);
+            color: #10b981;
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .daily-actions { display: flex; gap: 8px; }
+        .btn-outline {
+            flex: 1;
+            background: var(--card-2);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 9px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-wa-mini {
+            background: #10b981;
+            color: #fff;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Section Header & Categories */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .section-header h3 { font-size: 16px; }
+        .see-all { font-size: 13px; color: #38bdf8; font-weight: 700; cursor: pointer; }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .cat-card {
+            padding: 15px 13px;
+            border-radius: 18px;
+            color: #fff;
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+        .cat-card:active { transform: scale(0.96); }
+        .c1 { background: linear-gradient(135deg, #0f766e, #115e59); }
+        .c2 { background: linear-gradient(135deg, #15803d, #166534); }
+        .c3 { background: linear-gradient(135deg, #0369a1, #075985); }
+        .c4 { background: linear-gradient(135deg, #b45309, #92400e); }
+        .c5 { background: linear-gradient(135deg, #7e22ce, #6b21a8); grid-column: span 2; display: flex; justify-content: space-between; align-items: center; }
+
+        .cat-icon { font-size: 26px; margin-bottom: 6px; }
+        .cat-card h4 { font-size: 15px; margin-bottom: 2px; }
+        .cat-card p { font-size: 11px; opacity: 0.85; }
+
+        /* Play Screen */
+        .play-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .back-btn {
+            background: var(--card);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .riddle-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 18px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        .riddle-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .r-cat {
+            background: rgba(99, 102, 241, 0.18);
+            color: #818cf8;
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .fav-btn {
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+        }
+        .riddle-text {
+            font-size: 19px;
+            font-weight: 700;
+            line-height: 1.6;
+            text-align: center;
+            padding: 22px 12px;
+            background: var(--card-2);
+            border-radius: 14px;
+            border: 1px dashed #f59e0b;
+            margin-bottom: 15px;
+        }
+        .reveal-box {
+            display: none;
+            padding: 11px 13px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+        .hint-box { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+        .ans-box { background: rgba(16, 185, 129, 0.18); color: #10b981; font-size: 16px; font-weight: 700; }
+
+        .btn-row { display: flex; gap: 8px; margin-bottom: 10px; }
+        .p-btn {
+            flex: 1;
+            padding: 11px 8px;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .hint-btn { background: #f59e0b; color: #0f172a; }
+        .ans-btn { background: #6366f1; color: #fff; }
+        .nav-btn { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+        .wa-btn { background: #10b981; color: #fff; }
+
+        /* Quiz Screen */
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .timer-pill {
+            background: rgba(239, 68, 68, 0.18);
+            color: #ef4444;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 14px;
+        }
+        .lifeline-btn {
+            background: rgba(56, 189, 248, 0.18);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            padding: 6px 12px;
+            border-radius: 14px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .lifeline-btn:disabled { opacity: 0.4; cursor: default; }
+
+        .options-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+        .opt-btn {
+            background: var(--card-2);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 13px 15px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .opt-btn.correct { background: #10b981; color: #fff; border-color: #10b981; }
+        .opt-btn.wrong { background: #ef4444; color: #fff; border-color: #ef4444; }
+        .opt-btn.hidden { opacity: 0.2; pointer-events: none; }
+
+        /* Favorites & Profile */
+        .fav-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 10px;
+        }
+        .fav-item p { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+        .fav-item small { color: #10b981; font-weight: 700; font-size: 13px; }
+
+        .profile-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        .rank-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #0f172a;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 800;
+            margin-top: 8px;
+        }
+        .setting-row {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .toggle-btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* AdMob Banner & Bottom Nav */
+        .ad-space {
+            position: fixed;
+            bottom: 60px;
+            left: 0;
+            width: 100%;
+            background: #020617;
+            color: #94a3b8;
+            text-align: center;
+            padding: 8px;
+            font-size: 11px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            z-index: 90;
+        }
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: var(--card);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            z-index: 100;
+        }
+        .nav-item {
+            background: none;
+            border: none;
+            color: var(--muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 19px;
+            cursor: pointer;
+        }
+        .nav-item small { font-size: 11px; margin-top: 2px; font-weight: 700; }
+        .nav-item.active { color: #f59e0b; }
+
+        /* Modal for AdMob Demo */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal.show { display: flex; }
+        .modal-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px;
+            max-width: 340px;
+            width: 100%;
+            text-align: center;
+        }
+        .modal-box h3 { margin-bottom: 10px; color: #f59e0b; }
+        .modal-box p { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+    </style>
+</head>
+<body>
+
+    <!-- ================= HOME SCREEN ================= -->
+    <div id="home-screen" class="screen active">
+        <header class="top-bar">
+            <div class="user-info">
+                <div class="avatar" onclick="switchTab('profile')">👑</div>
+                <div>
+                    <p class="welcome">నమస్తే!</p>
+                    <h1 class="app-name">పొడుపు కథలు</h1>
+                </div>
+            </div>
+            <div class="stats">
+                <div class="pill" onclick="switchTab('profile')">🔥 <span id="streak-val">1</span></div>
+                <div class="pill coins" onclick="watchRewardAd()">🪙 <span id="home-coins">100</span> +</div>
+            </div>
+        </header>
+
+        <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="search-input" class="search-input" placeholder="పొడుపు కథల కోసం వెతకండి..." oninput="handleSearch(this.value)">
+        </div>
+
+        <div id="search-results" style="display:none; margin-bottom: 16px;"></div>
+
+        <section class="hero-banner">
+            <div class="hero-content">
+                <span class="tag">✨ టైమర్ ఛాలెంజ్</span>
+                <h2>మెగా క్విజ్ ఆడండి</h2>
+                <p>4 ఆప్షన్లతో 20 సెకన్లలో జవాబు చెప్పి +20 కాయిన్స్ గెలవండి!</p>
+                <button class="play-now-btn" onclick="startQuiz()">ఇప్పుడే ఆడండి ➜</button>
+            </div>
+            <div class="hero-icon">🏆</div>
+        </section>
+
+        <div class="bonus-bar">
+            <span>🎁 నేటి డైలీ బోనస్ (+25 🪙)</span>
+            <button id="bonus-btn" class="bonus-btn" onclick="claimBonus()">తీసుకోండి</button>
+        </div>
+
+        <section class="daily-card">
+            <div class="daily-header">
+                <span>💡 నేటి ప్రత్యేక పొడుపు కథ</span>
+                <span>ప్రత్యేకం</span>
+            </div>
+            <p class="daily-q" id="daily-q-text"></p>
+            <div id="daily-ans" class="daily-ans"></div>
+            <div class="daily-actions">
+                <button class="btn-outline" onclick="toggleDailyAns()">👁️ జవాబు చూడు</button>
+                <button class="btn-wa-mini" onclick="shareDaily()">📲 షేర్</button>
+            </div>
+        </section>
+
+        <section class="section-header">
+            <h3>విభాగాలు (50 కథలు)</h3>
+            <span class="see-all" onclick="openCategory('అన్నీ')">అన్నీ చూడు ➜</span>
+        </section>
+
+        <div class="category-grid">
+            <div class="cat-card c1" onclick="openCategory('సులభం')">
+                <div class="cat-icon">🌟</div>
+                <h4>సులభం</h4>
+                <p>10 కథలు</p>
+            </div>
+            <div class="cat-card c2" onclick="openCategory('ప్రకృతి')">
+                <div class="cat-icon">🌿</div>
+                <h4>ప్రకృతి & పండ్లు</h4>
+                <p>10 కథలు</p>
+            </div>
+            <div class="cat-card c3" onclick="openCategory('జంతువులు')">
+                <div class="cat-icon">🐘</div>
+                <h4>జంతువులు</h4>
+                <p>10 కథలు</p>
+            </div>
+            <div class="cat-card c4" onclick="openCategory('కష్టం')">
+                <div class="cat-icon">🧠</div>
+                <h4>మెదడుకు పదును</h4>
+                <p>10 కథలు</p>
+            </div>
+            <div class="cat-card c5" onclick="openCategory('పిల్లల కోసం')">
+                <div>
+                    <h4>🧸 పిల్లల కోసం</h4>
+                    <p>సరదా & సులభమైన 10 కథలు</p>
+                </div>
+                <div style="font-size: 28px;">🎈</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= PLAY SCREEN ================= -->
+    <div id="play-screen" class="screen">
+        <header class="play-header">
+            <button class="back-btn" onclick="switchTab('home')">⬅ హోమ్</button>
+            <h2 id="play-title" style="font-size:17px;">పొడుపు కథలు</h2>
+            <div class="pill coins" onclick="watchRewardAd()">🪙 <span id="play-coins">100</span></div>
+        </header>
+
+        <div class="riddle-box">
+            <div class="riddle-meta">
+                <span class="r-cat" id="riddle-category">ప్రకృతి</span>
+                <span id="riddle-counter" style="font-size:13px; color:var(--muted); font-weight:700;">1 / 10</span>
+                <button class="fav-btn" id="fav-btn" onclick="toggleFavorite()">🤍</button>
+            </div>
+
+            <div class="riddle-text" id="riddle-text"></div>
+
+            <div class="reveal-box hint-box" id="hint-box">
+                <strong>💡 హింట్:</strong> <span id="hint-text"></span>
+            </div>
+
+            <div class="reveal-box ans-box" id="answer-box">
+                <strong>✅ సమాధానం:</strong> <span id="answer-text"></span>
+            </div>
+
+            <div class="btn-row">
+                <button class="p-btn hint-btn" onclick="showHint()">💡 హింట్ (-5 🪙)</button>
+                <button class="p-btn ans-btn" onclick="showAnswer()">👁️ జవాబు</button>
+            </div>
+
+            <div class="btn-row">
+                <button class="p-btn nav-btn" onclick="prevRiddle()">⬅ వెనుకకు</button>
+                <button class="p-btn wa-btn" onclick="shareWhatsApp()">📲 షేర్</button>
+                <button class="p-btn nav-btn" onclick="nextRiddle()">తదుపరి ➡</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= QUIZ SCREEN ================= -->
+    <div id="quiz-screen" class="screen">
+        <header class="play-header">
+            <button class="back-btn" onclick="stopQuizAndHome()">⬅ హోమ్</button>
+            <h2 style="font-size:17px;">🎮 క్విజ్ గేమ్</h2>
+            <div class="pill coins">🪙 <span id="quiz-coins">100</span></div>
+        </header>
+
+        <div class="riddle-box">
+            <div class="quiz-top">
+                <span class="timer-pill">⏱️ <span id="quiz-timer">20</span>s</span>
+                <span style="font-size:13px; font-weight:700;">స్కోర్: <span id="quiz-score">0</span></span>
+                <button id="lifeline-btn" class="lifeline-btn" onclick="use5050()">⚡ 50-50</button>
+            </div>
+
+            <div class="riddle-text" id="quiz-question"></div>
+            <div class="options-list" id="quiz-options"></div>
+            <button id="next-quiz-btn" class="p-btn ans-btn" style="width:100%; margin-top:14px; display:none;" onclick="nextQuizQuestion()">తదుపరి ప్రశ్న ➡</button>
+        </div>
+    </div>
+
+    <!-- ================= FAVORITES SCREEN ================= -->
+    <div id="fav-screen" class="screen">
+        <header class="play-header">
+            <h2 style="font-size:19px;">❤️ ఇష్టమైన పొడుపు కథలు</h2>
+        </header>
+        <div id="fav-list"></div>
+    </div>
+
+    <!-- ================= PROFILE SCREEN ================= -->
+    <div id="profile-screen" class="screen">
+        <header class="play-header">
+            <h2 style="font-size:19px;">👤 ప్రొఫైల్ & సెట్టింగ్స్</h2>
+        </header>
+
+        <div class="profile-card">
+            <div style="font-size:48px;">👑</div>
+            <h3 style="margin-top:6px;">తెలుగు మేధావి</h3>
+            <div class="rank-badge" id="user-rank">ప్రారంభకుడు</div>
+            <p style="margin-top:12px; font-size:14px; color:var(--muted);">
+                మొత్తం కాయిన్స్: <strong style="color:#f59e0b;" id="prof-coins">100</strong> | చూసిన కథలు: <strong id="prof-solved">0</strong>
+            </p>
+        </div>
+
+        <div class="setting-row">
+            <span>🌙 డార్క్ / లైట్ మోడ్</span>
+            <button class="toggle-btn" onclick="toggleTheme()" id="theme-btn">లైట్ మోడ్</button>
+        </div>
+        <div class="setting-row">
+            <span>🔊 సౌండ్ ఎఫెక్ట్స్</span>
+            <button class="toggle-btn" onclick="toggleSound()" id="sound-btn">ఆన్</button>
+        </div>
+        <div class="setting-row">
+            <span>🎥 యాడ్ చూసి +50 కాయిన్స్</span>
+            <button class="toggle-btn" style="background:#f59e0b; color:#0f172a;" onclick="watchRewardAd()">చూడండి</button>
+        </div>
+        <div class="setting-row">
+            <span>📲 యాప్‌ను ఫ్రెండ్స్‌కు షేర్ చేయండి</span>
+            <button class="toggle-btn" style="background:#10b981;" onclick="shareApp()">షేర్</button>
+        </div>
+    </div>
+
+    <!-- AdMob Banner Placeholder -->
+    <div class="ad-space">📢 Google AdMob Banner యాడ్ స్థలం</div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" id="nav-home" onclick="switchTab('home')"><span>🏠</span><small>హోమ్</small></button>
+        <button class="nav-item" id="nav-quiz" onclick="startQuiz()"><span>🎮</span><small>క్విజ్</small></button>
+        <button class="nav-item" id="nav-fav" onclick="switchTab('fav')"><span>❤️</span><small>ఇష్టమైనవి</small></button>
+        <button class="nav-item" id="nav-profile" onclick="switchTab('profile')"><span>👤</span><small>ప్రొఫైల్</small></button>
+    </nav>
+
+    <!-- AdMob Demo Modal -->
+    <div class="modal" id="ad-modal">
+        <div class="modal-box">
+            <h3 id="ad-title">🎥 AdMob రివార్డ్ యాడ్</h3>
+            <p id="ad-desc">యాడ్ పూర్తయ్యే వరకు 5 సెకన్లు వేచి ఉండండి...</p>
+            <div style="font-size:32px; font-weight:800; margin-bottom:16px;" id="ad-countdown">5</div>
+            <button id="ad-close-btn" class="p-btn ans-btn" style="width:100%; display:none;" onclick="closeAdModal()">మూసివేయండి</button>
+        </div>
+    </div>
+
+    <script>
+        const riddles = [
+            // సులభం (10)
+            { id: 1, q: "తోక లేని పిట్ట తొంబై ఆమడలు పోయింది... ఏమిటది?", h: "పోస్ట్ ఆఫీస్ ద్వారా పంపుతారు.", a: "ఉత్తరం ✉️", c: "సులభం" },
+            { id: 2, q: "అందరినీ పైకి ఎక్కిస్తుంది కానీ తను మాత్రం ఎక్కదు... ఏమిటది?", h: "గోడ ఎక్కడానికి వాడతారు.", a: "నిచ్చెన 🪜", c: "సులభం" },
+            { id: 3, q: "తెల్లని పొలంలో నల్లని విత్తనాలు, చేతితో చల్లుతారు నోటితో ఏరుతారు... ఏమిటది?", h: "స్కూల్లో రోజూ చదువుతారు.", a: "పుస్తకం 📖", c: "సులభం" },
+            { id: 4, q: "రాజుగారి తోటలో రోజా పూలు, చూసేవారే కానీ కోసేవారు లేరు... ఏమిటది?", h: "రాత్రి ఆకాశంలో మెరుస్తాయి.", a: "నక్షత్రాలు ✨", c: "సులభం" },
+            { id: 5, q: "నల్లని బండపై తెల్లని గీతలు... ఏమిటది?", h: "టీచర్ క్లాస్‌లో దీనిపై రాస్తారు.", a: "బ్లాక్ బోర్డ్ & చాక్ పీస్", c: "సులభం" },
+            { id: 6, q: "కళ్ళు ఉంటాయి కానీ చూడలేదు... ఏమిటది?", h: "బట్టలు కుట్టడానికి వాడతారు.", a: "సూది 🪡", c: "సులభం" },
+            { id: 7, q: "రెక్కలు లేవు కానీ ఎగురుతుంది, కళ్ళు లేవు కానీ ఏడుస్తుంది... ఏమిటది?", h: "వర్షం కురిపిస్తుంది.", a: "మేఘం ☁️", c: "సులభం" },
+            { id: 8, q: "ఇంటికి ఒకటే తలుపు, అది ఎప్పుడూ తెరిచే ఉంటుంది... ఏమిటది?", h: "మనం దీన్ని వేలికి పెట్టుకుంటాం.", a: "ఉంగరం 💍", c: "సులభం" },
+            { id: 9, q: "పళ్ళు ఉంటాయి కానీ కొరకదు... ఏమిటది?", h: "తల దువ్వుకోవడానికి వాడతారు.", a: "దువ్వెన 🪮", c: "సులభం" },
+            { id: 10, q: "కాళ్ళు ఉంటాయి కానీ నడవలేదు... ఏమిటది?", h: "దీనిపై కూర్చుంటాము.", a: "కుర్చీ 🪑", c: "సులభం" },
+
+            // ప్రకృతి & పండ్లు (10)
+            { id: 11, q: "పచ్చని చొక్కా వాడు, చొక్కా విప్పితే ముత్యాలు... ఏమిటది?", h: "వర్షాకాలంలో కాల్చుకుని తింటారు.", a: "మొక్కజొన్న కంకి 🌽", c: "ప్రకృతి" },
+            { id: 12, q: "మూడు కళ్ళు ఉంటాయి కానీ శివుడు కాదు... ఏమిటది?", h: "గుడిలో దేవుడికి కొడతారు.", a: "కొబ్బరికాయ 🥥", c: "ప్రకృతి" },
+            { id: 13, q: "తల లేని మామకు తలపాగా చుట్టారు... ఏమిటది?", h: "దీన్ని కోస్తే కళ్ళలో నీళ్ళు వస్తాయి.", a: "ఉల్లిపాయ 🧅", c: "ప్రకృతి" },
+            { id: 14, q: "బయట పచ్చగా, లోపల ఎర్రగా, నల్లని గింజలతో తియ్యగా ఉంటుంది... ఏమిటది?", h: "వేసవిలో ఎక్కువగా తింటారు.", a: "పుచ్చకాయ 🍉", c: "ప్రకృతి" },
+            { id: 15, q: "నెత్తిన కిరీటం ఉంటుంది కానీ రాజు కాదు... ఏమిటది?", h: "పుల్లగా, తియ్యగా ఉండే పండు.", a: "పైనాపిల్ 🍍", c: "ప్రకృతి" },
+            { id: 16, q: "చిన్న పిట్టకు సింగారమెక్కువ, దాని తోకలో కారం ఎక్కువ... ఏమిటది?", h: "వంటల్లో కారం కోసం వాడతారు.", a: "మిరపకాయ 🌶️", c: "ప్రకృతి" },
+            { id: 17, q: "భూమిలో పుడుతుంది, భూమిలో పెరుగుతుంది, తల మాత్రం పైకి చూస్తుంది... ఏమిటది?", h: "దీనితో హల్వా చేస్తారు.", a: "క్యారెట్ 🥕", c: "ప్రకృతి" },
+            { id: 18, q: "తెల్లని బంతి, విప్పితే ఎన్నో రేకులు... ఏమిటది?", h: "దీన్ని తాలింపులో వేస్తారు.", a: "వెల్లుల్లి 🧄", c: "ప్రకృతి" },
+            { id: 19, q: "పచ్చని ఇంట్లో ఎర్రని మణులు... ఏమిటది?", h: "రక్తం పెరగడానికి తింటారు.", a: "దానిమ్మ పండు", c: "ప్రకృతి" },
+            { id: 20, q: "పుట్టగానే పచ్చగా, పెరిగితే పసుపుగా, తినడానికి బహు తియ్యగా... ఏమిటది?", h: "పండ్లలో రాజు అంటారు.", a: "మామిడి పండు 🥭", c: "ప్రకృతి" },
+
+            // జంతువులు (10)
+            { id: 21, q: "నల్లని కుక్కకు నాలుగు చెవులు... ఏమిటది?", h: "ఇది రాత్రిపూట ఎగురుతుంది.", a: "గబ్బిలం 🦇", c: "జంతువులు" },
+            { id: 22, q: "ఇల్లు వీపున మోసుకుని తిరిగే జీవి ఏది?", h: "చాలా నెమ్మదిగా నడుస్తుంది.", a: "తాబేలు 🐢", c: "జంతువులు" },
+            { id: 23, q: "వెయ్యి కళ్ళతో నాట్యం చేసే పక్షి ఏది?", h: "మన జాతీయ పక్షి.", a: "నెమలి 🦚", c: "జంతువులు" },
+            { id: 24, q: "నల్లని దేహం, తెల్లని మనసు, అడవికి రారాజు... ఎవరు?", h: "దీని గర్జన చాలా భయంకరంగా ఉంటుంది.", a: "సింహం 🦁", c: "జంతువులు" },
+            { id: 25, q: "చెట్టుపై ఉంటాను, మనిషిలా గంతులేస్తాను... నేనెవరిని?", h: "అరటిపండ్లు అంటే చాలా ఇష్టం.", a: "కోతి 🐒", c: "జంతువులు" },
+            { id: 26, q: "నీటిలో ఉంటాను, నేలపై ఉంటాను, వర్షం వస్తే పాటలు పాడతాను... నేనెవరిని?", h: "బెకబెక అని అరుస్తుంది.", a: "కప్ప 🐸", c: "జంతువులు" },
+            { id: 27, q: "ఎడారి ఓడ అని ఏ జంతువును అంటారు?", h: "నీరు లేకుండా చాలా రోజులు ఉండగలదు.", a: "ఒంటె 🐪", c: "జంతువులు" },
+            { id: 28, q: "తొండం ఉంటుంది కానీ వినాయకుడు కాదు... ఎవరు?", h: "చాలా పెద్ద జంతువు.", a: "ఏనుగు 🐘", c: "జంతువులు" },
+            { id: 29, q: "రంగులు మార్చే జీవి ఏది?", h: "చెట్ల ఆకుల్లో కలిసిపోతుంది.", a: "ఊసరవెల్లి 🦎", c: "జంతువులు" },
+            { id: 30, q: "ఉదయాన్నే నిద్రలేపే పక్షి ఏది?", h: "కొక్కొరోకో అని కూస్తుంది.", a: "కోడిపుంజు 🐓", c: "జంతువులు" },
+
+            // కష్టం (10)
+            { id: 31, q: "కాళ్ళు లేవు కానీ నడుస్తుంది, రెక్కలు లేవు కానీ ఎగురుతుంది... ఏమిటది?", h: "గడియారం దీన్ని చూపిస్తుంది.", a: "కాలం (సమయం) ⏳", c: "కష్టం" },
+            { id: 32, q: "అడవిలో పుట్టింది, అడవిలో పెరిగింది, మా ఇంటికి వచ్చి తైతక్కలాడింది... ఏమిటది?", h: "మజ్జిగ చిలకడానికి వాడతారు.", a: "కవ్వం 🥛", c: "కష్టం" },
+            { id: 33, q: "నేను ఎప్పుడూ మీ ముందు ఉంటాను కానీ నన్ను మీరు చూడలేరు... నేనెవరిని?", h: "రేపు జరగబోయే దాన్ని ఇలా అంటారు.", a: "భవిష్యత్తు 🔮", c: "కష్టం" },
+            { id: 34, q: "ఎంత తీసేస్తే అంత పెద్దదయ్యేది ఏమిటి?", h: "మట్టి తవ్వినప్పుడు ఏర్పడుతుంది.", a: "గుంట (గొయ్యి)", c: "కష్టం" },
+            { id: 35, q: "వెలుగులో నీతోనే ఉంటుంది, చీకట్లో మాయమవుతుంది... ఏమిటది?", h: "సూర్యరశ్మిలో నేలపై కనిపిస్తుంది.", a: "నీడ 👤", c: "కష్టం" },
+            { id: 36, q: "దాని పేరు పలికితేనే అది విరిగిపోతుంది... ఏమిటది?", h: "మాట్లాడకుండా ఉండటాన్ని ఇలా అంటారు.", a: "నిశ్శబ్దం 🤫", c: "కష్టం" },
+            { id: 37, q: "తడిగా ఉన్నవాటిని ఆరబెడుతుంది, కానీ తను మాత్రం తడిసిపోతుంది... ఏమిటది?", h: "స్నానం చేశాక వాడతారు.", a: "టవల్ (తువ్వాలు)", c: "కష్టం" },
+            { id: 38, q: "దానికి నగరాలు ఉంటాయి కానీ ఇళ్ళు ఉండవు, నదులు ఉంటాయి కానీ నీరు ఉండదు... ఏమిటది?", h: "దేశాల గురించి తెలుసుకోవడానికి చూస్తాం.", a: "మ్యాప్ (పటం) 🗺️", c: "కష్టం" },
+            { id: 39, q: "తింటే బ్రతుకుతుంది, నీళ్ళు తాగితే చనిపోతుంది... ఏమిటది?", h: "వంట చేయడానికి వాడతాం.", a: "నిప్పు 🔥", c: "కష్టం" },
+            { id: 40, q: "అందరికీ ఒకటే ఉంటుంది, అది మీది కానీ మీకంటే ఇతరులే ఎక్కువ వాడతారు... ఏమిటది?", h: "మిమ్మల్ని పిలవడానికి వాడతారు.", a: "మీ పేరు", c: "కష్టం" },
+
+            // పిల్లల కోసం (10)
+            { id: 41, q: "చేతికి ఎముకలు లేవు కానీ అందరినీ పలకరిస్తుంది... ఏమిటది?", h: "జెండా పండుగ రోజు ఎగురవేస్తాం.", a: "జెండా 🇮🇳", c: "పిల్లల కోసం" },
+            { id: 42, q: "రెండు చక్రాలు ఉంటాయి, పెట్రోల్ అక్కర్లేదు... ఏమిటది?", h: "పిల్లలు తొక్కుతారు.", a: "సైకిల్ 🚲", c: "పిల్లల కోసం" },
+            { id: 43, q: "పైన గాలి, కింద దారం, ఆకాశంలో ఎగురుతుంది... ఏమిటది?", h: "సంక్రాంతికి ఎగురవేస్తారు.", a: "గాలిపటం 🪁", c: "పిల్లల కోసం" },
+            { id: 44, q: "ఎండలో గొడుగులా, వానలో కవచంలా కాపాడుతుంది... ఏమిటది?", h: "వర్షం వచ్చినప్పుడు పట్టుకుంటాం.", a: "గొడుగు ☂️", c: "పిల్లల కోసం" },
+            { id: 45, q: "టిక్ టిక్ మంటూ తిరుగుతుంది కానీ ఎక్కడికీ వెళ్ళదు... ఏమిటది?", h: "గోడకు తగిలిస్తారు.", a: "గడియారం ⏰", c: "పిల్లల కోసం" },
+            { id: 46, q: "చిన్నప్పుడు పొడవుగా, పెద్దయ్యే కొద్దీ పొట్టిగా అవుతుంది... ఏమిటది?", h: "దీంతో రాస్తారు లేదా వెలిగిస్తారు.", a: "పెన్సిల్ / కొవ్వొత్తి 🕯️", c: "పిల్లల కోసం" },
+            { id: 47, q: "వెండి గిన్నెలో బంగారు ముద్ద... ఏమిటది?", h: "దీన్ని ఉడకబెట్టి తింటారు.", a: "కోడిగుడ్డు 🥚", c: "పిల్లల కోసం" },
+            { id: 48, q: "అక్క చెల్లెళ్ళు ఇద్దరూ ఒకేసారి నడుస్తారు, ఒకరినొకరు కలుసుకోలేరు... ఎవరు?", h: "రైలు వీటిపై నడుస్తుంది.", a: "రైలు పట్టాలు 🚆", c: "పిల్లల కోసం" },
+            { id: 49, q: "ముఖం చూపిస్తే నవ్వుతుంది, ఏడిస్తే ఏడుస్తుంది... ఏమిటది?", h: "రోజూ తల దువ్వుకునేటప్పుడు చూస్తాం.", a: "అద్దం 🪞", c: "పిల్లల కోసం" },
+            { id: 50, q: "రాత్రి వస్తుంది కానీ దొంగ కాదు, వెలుగు ఇస్తుంది కానీ సూర్యుడు కాదు... ఎవరు?", h: "పిల్లలు మామ అని పిలుస్తారు.", a: "చందమామ 🌙", c: "పిల్లల కోసం" }
+        ];
+
+        // State with LocalStorage
+        let coins = parseInt(localStorage.getItem("pk_coins") || "100");
+        let solvedCount = parseInt(localStorage.getItem("pk_solved") || "0");
+        let favorites = JSON.parse(localStorage.getItem("pk_favs") || "[]");
+        let soundOn = localStorage.getItem("pk_sound") !== "off";
+        let isLight = localStorage.getItem("pk_theme") === "light";
+
+        let currentList = [...riddles];
+        let currentIndex = 0;
+        let answeredCurrent = false;
+        let viewsSinceAd = 0;
+
+        // Quiz State
+        let quizIndex = 0;
+        let quizScore = 0;
+        let quizTimerInt = null;
+        let quizTimeLeft = 20;
+        let quizPool = [];
+
+        // Init
+        function init() {
+            if (isLight) {
+                document.body.classList.add("light");
+                document.getElementById("theme-btn").innerText = "డార్క్ మోడ్";
+            }
+            document.getElementById("sound-btn").innerText = soundOn ? "ఆన్" : "ఆఫ్";
+            updateCoinsUI();
+            setupDailyRiddle();
+            checkBonusStatus();
+        }
+
+        // Sound Effect (Web Audio API)
+        function playTone(freq, dur = 0.12) {
+            if (!soundOn) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.frequency.value = freq;
+                osc.start();
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+                osc.stop(ctx.currentTime + dur);
+            } catch (e) {}
+        }
+
+        function updateCoinsUI() {
+            localStorage.setItem("pk_coins", coins);
+            localStorage.setItem("pk_solved", solvedCount);
+            document.getElementById("home-coins").innerText = coins;
+            document.getElementById("play-coins").innerText = coins;
+            document.getElementById("quiz-coins").innerText = coins;
+            document.getElementById("prof-coins").innerText = coins;
+            document.getElementById("prof-solved").innerText = solvedCount;
+
+            let rank = "ప్రారంభకుడు";
+            if (solvedCount >= 30) rank = "పొడుపు కథల రాజు 👑";
+            else if (solvedCount >= 15) rank = "మేధావి 🧠";
+            else if (solvedCount >= 5) rank = "చురుకైనవాడు 🌟";
+            document.getElementById("user-rank").innerText = rank;
+        }
+
+        // Daily Riddle based on date
+        let dailyItem;
+        function setupDailyRiddle() {
+            const dayIdx = new Date().getDate() % riddles.length;
+            dailyItem = riddles[dayIdx];
+            document.getElementById("daily-q-text").innerText = `"${dailyItem.q}"`;
+            document.getElementById("daily-ans").innerText = `✅ సమాధానం: ${dailyItem.a}`;
+        }
+
+        function toggleDailyAns() {
+            playTone(520);
+            const el = document.getElementById("daily-ans");
+            el.style.display = el.style.display === "block" ? "none" : "block";
+        }
+
+        function shareDaily() {
+            const text = `💡 నేటి తెలుగు పొడుపు కథ:\n\n"${dailyItem.q}"\n\nదీని సమాధానం మీకు తెలుసా?`;
+            window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(text), "_blank");
+        }
+
+        // Daily Bonus
+        function checkBonusStatus() {
+            const today = new Date().toDateString();
+            const btn = document.getElementById("bonus-btn");
+            if (localStorage.getItem("pk_bonus_date") === today) {
+                btn.innerText = "తీసుకున్నారు ✓";
+                btn.disabled = true;
+            }
+        }
+
+        function claimBonus() {
+            const today = new Date().toDateString();
+            localStorage.setItem("pk_bonus_date", today);
+            coins += 25;
+            updateCoinsUI();
+            playTone(700, 0.2);
+            checkBonusStatus();
+            alert("🎉 అభినందనలు! మీకు +25 డైలీ బోనస్ కాయిన్స్ లభించాయి!");
+        }
+
+        // Search
+        function handleSearch(val) {
+            const box = document.getElementById("search-results");
+            val = val.trim();
+            if (!val) { box.style.display = "none"; return; }
+            const matches = riddles.filter(r => r.q.includes(val) || r.a.includes(val) || r.c.includes(val));
+            box.style.display = "block";
+            if (!matches.length) {
+                box.innerHTML = `<div class="fav-item"><p>ఏ కథలు దొరకలేదు.</p></div>`;
+                return;
+            }
+            box.innerHTML = matches.slice(0, 5).map(r => `
+                <div class="fav-item" onclick="openSingleRiddle(${r.id})" style="cursor:pointer;">
+                    <p>${r.q}</p>
+                    <small>${r.c} ➜</small>
+                </div>
+            `).join("");
+        }
+
+        function openSingleRiddle(id) {
+            document.getElementById("search-input").value = "";
+            document.getElementById("search-results").style.display = "none";
+            currentList = [...riddles];
+            currentIndex = riddles.findIndex(r => r.id === id);
+            showScreen("play-screen");
+            document.getElementById("play-title").innerText = "పొడుపు కథ";
+            loadRiddle();
+        }
+
+        // Navigation
+        function showScreen(id) {
+            document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+            document.getElementById(id).classList.add("active");
+        }
+
+        function switchTab(tab) {
+            clearInterval(quizTimerInt);
+            document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+            if (tab === "home") {
+                showScreen("home-screen");
+                document.getElementById("nav-home").classList.add("active");
+            } else if (tab === "fav") {
+                renderFavorites();
+                showScreen("fav-screen");
+                document.getElementById("nav-fav").classList.add("active");
+            } else if (tab === "profile") {
+                updateCoinsUI();
+                showScreen("profile-screen");
+                document.getElementById("nav-profile").classList.add("active");
+            }
+        }
+
+        // Category Play
+        function openCategory(cat) {
+            playTone(480);
+            currentList = cat === "అన్నీ" ? [...riddles] : riddles.filter(r => r.c === cat);
+            currentIndex = 0;
+            document.getElementById("play-title").innerText = cat === "అన్నీ" ? "అన్ని కథలు" : cat;
+            showScreen("play-screen");
+            loadRiddle();
+        }
+
+        function loadRiddle() {
+            const item = currentList[currentIndex];
+            document.getElementById("riddle-category").innerText = item.c;
+            document.getElementById("riddle-counter").innerText = `${currentIndex + 1} / ${currentList.length}`;
+            document.getElementById("riddle-text").innerText = item.q;
+            document.getElementById("hint-text").innerText = item.h;
+            document.getElementById("answer-text").innerText = item.a;
+            document.getElementById("hint-box").style.display = "none";
+            document.getElementById("answer-box").style.display = "none";
+            document.getElementById("fav-btn").innerText = favorites.includes(item.id) ? "❤️" : "🤍";
+            answeredCurrent = false;
+        }
+
+        function showHint() {
+            if (document.getElementById("hint-box").style.display === "block") return;
+            if (coins < 5) {
+                alert("కాయిన్స్ తక్కువగా ఉన్నాయి! యాడ్ చూసి +50 కాయిన్స్ పొందండి.");
+                watchRewardAd();
+                return;
+            }
+            coins -= 5;
+            updateCoinsUI();
+            playTone(550);
+            document.getElementById("hint-box").style.display = "block";
+        }
+
+        function showAnswer() {
+            document.getElementById("answer-box").style.display = "block";
+            if (!answeredCurrent) {
+                coins += 10;
+                solvedCount++;
+                updateCoinsUI();
+                playTone(680, 0.15);
+                answeredCurrent = true;
+            }
+        }
+
+        function nextRiddle() {
+            currentIndex = (currentIndex + 1) % currentList.length;
+            viewsSinceAd++;
+            if (viewsSinceAd >= 5) {
+                viewsSinceAd = 0;
+                showInterstitialDemo();
+            }
+            loadRiddle();
+        }
+
+        function prevRiddle() {
+            currentIndex = (currentIndex - 1 + currentList.length) % currentList.length;
+            loadRiddle();
+        }
+
+        function toggleFavorite() {
+            const id = currentList[currentIndex].id;
+            if (favorites.includes(id)) favorites = favorites.filter(f => f !== id);
+            else favorites.push(id);
+            localStorage.setItem("pk_favs", JSON.stringify(favorites));
+            document.getElementById("fav-btn").innerText = favorites.includes(id) ? "❤️" : "🤍";
+            playTone(600);
+        }
+
+        function renderFavorites() {
+            const list = document.getElementById("fav-list");
+            const items = riddles.filter(r => favorites.includes(r.id));
+            if (!items.length) {
+                list.innerHTML = `<div class="fav-item" style="text-align:center;"><p>ఇంకా ఏ కథలను ❤️ సేవ్ చేయలేదు.</p></div>`;
+                return;
+            }
+            list.innerHTML = items.map(r => `
+                <div class="fav-item">
+                    <p>${r.q}</p>
+                    <small>✅ ${r.a}</small>
+                </div>
+            `).join("");
+        }
+
+        function shareWhatsApp() {
+            const item = currentList[currentIndex];
+            const text = `💡 తెలుగు పొడుపు కథ:\n\n"${item.q}"\n\nసమాధానం చెప్పగలరా?`;
+            window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(text), "_blank");
+        }
+
+        function shareApp() {
+            const text = `👑 తెలుగు పొడుపు కథలు ఆడండి, మీ మెదడుకు పదును పెట్టండి! ${window.location.href}`;
+            window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(text), "_blank");
+        }
+
+        // Quiz Mode
+        function startQuiz() {
+            document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+            document.getElementById("nav-quiz").classList.add("active");
+            quizPool = [...riddles].sort(() => Math.random() - 0.5).slice(0, 10);
+            quizIndex = 0;
+            quizScore = 0;
+            document.getElementById("quiz-score").innerText = "0";
+            showScreen("quiz-screen");
+            loadQuizQuestion();
+        }
+
+        function stopQuizAndHome() {
+            clearInterval(quizTimerInt);
+            switchTab("home");
+        }
+
+        function loadQuizQuestion() {
+            clearInterval(quizTimerInt);
+            const item = quizPool[quizIndex];
+            document.getElementById("quiz-question").innerText = item.q;
+            document.getElementById("next-quiz-btn").style.display = "none";
+            document.getElementById("lifeline-btn").disabled = false;
+
+            // 3 wrong + 1 right
+            const wrongs = riddles.filter(r => r.id !== item.id).sort(() => Math.random() - 0.5).slice(0, 3).map(r => r.a);
+            const opts = [item.a, ...wrongs].sort(() => Math.random() - 0.5);
+
+            const box = document.getElementById("quiz-options");
+            box.innerHTML = opts.map(o => `<button class="opt-btn" onclick="checkQuizAnswer(this, '${o.replace(/'/g, "\\'")}', '${item.a.replace(/'/g, "\\'")}')">${o}</button>`).join("");
+
+            quizTimeLeft = 20;
+            document.getElementById("quiz-timer").innerText = quizTimeLeft;
+            quizTimerInt = setInterval(() => {
+                quizTimeLeft--;
+                document.getElementById("quiz-timer").innerText = quizTimeLeft;
+                if (quizTimeLeft <= 0) {
+                    clearInterval(quizTimerInt);
+                    revealCorrect(item.a);
+                }
+            }, 1000);
+        }
+
+        function use5050() {
+            const item = quizPool[quizIndex];
+            const btns = Array.from(document.querySelectorAll(".opt-btn")).filter(b => b.innerText !== item.a);
+            btns.slice(0, 2).forEach(b => b.classList.add("hidden"));
+            document.getElementById("lifeline-btn").disabled = true;
+            playTone(620);
+        }
+
+        function checkQuizAnswer(btn, chosen, correct) {
+            clearInterval(quizTimerInt);
+            document.querySelectorAll(".opt-btn").forEach(b => b.disabled = true);
+            if (chosen === correct) {
+                btn.classList.add("correct");
+                quizScore += 10;
+                coins += 20;
+                solvedCount++;
+                document.getElementById("quiz-score").innerText = quizScore;
+                updateCoinsUI();
+                playTone(780, 0.2);
+            } else {
+                btn.classList.add("wrong");
+                playTone(220, 0.25);
+                revealCorrect(correct);
+            }
+            document.getElementById("next-quiz-btn").style.display = "block";
+        }
+
+        function revealCorrect(correct) {
+            document.querySelectorAll(".opt-btn").forEach(b => {
+                b.disabled = true;
+                if (b.innerText === correct) b.classList.add("correct");
+            });
+            document.getElementById("next-quiz-btn").style.display = "block";
+        }
+
+        function nextQuizQuestion() {
+            quizIndex++;
+            if (quizIndex >= quizPool.length) {
+                alert(`🏆 క్విజ్ పూర్తయింది! మీ స్కోర్: ${quizScore} / 100`);
+                switchTab("home");
+                return;
+            }
+            loadQuizQuestion();
+        }
+
+        // Theme & Sound
+        function toggleTheme() {
+            isLight = !isLight;
+            document.body.classList.toggle("light", isLight);
+            localStorage.setItem("pk_theme", isLight ? "light" : "dark");
+            document.getElementById("theme-btn").innerText = isLight ? "డార్క్ మోడ్" : "లైట్ మోడ్";
+        }
+
+        function toggleSound() {
+            soundOn = !soundOn;
+            localStorage.setItem("pk_sound", soundOn ? "on" : "off");
+            document.getElementById("sound-btn").innerText = soundOn ? "ఆన్" : "ఆఫ్";
+        }
+
+        // AdMob Demo Modals
+        let adRewardMode = false;
+        function watchRewardAd() {
+            adRewardMode = true;
+            openAdModal("🎥 AdMob రివార్డ్ వీడియో యాడ్", "యాడ్ పూర్తయ్యాక మీకు +50 కాయిన్స్ లభిస్తాయి...", 5);
+        }
+
+        function showInterstitialDemo() {
+            adRewardMode = false;
+            openAdModal("📢 AdMob ఫుల్ స్క్రీన్ యాడ్", "యాప్ ద్వారా ఆదాయం కోసం ఇది డెమో యాడ్.", 3);
+        }
+
+        function openAdModal(title, desc, secs) {
+            document.getElementById("ad-title").innerText = title;
+            document.getElementById("ad-desc").innerText = desc;
+            document.getElementById("ad-close-btn").style.display = "none";
+            document.getElementById("ad-modal").classList.add("show");
+
+            let t = secs;
+            document.getElementById("ad-countdown").innerText = t;
+            const iv = setInterval(() => {
+                t--;
+                document.getElementById("ad-countdown").innerText = t > 0 ? t : "✅";
+                if (t <= 0) {
+                    clearInterval(iv);
+                    if (adRewardMode) {
+                        coins += 50;
+                        updateCoinsUI();
+                        playTone(800, 0.2);
+                        document.getElementById("ad-desc").innerText = "🎉 మీకు +50 కాయిన్స్ జమ అయ్యాయి!";
+                    }
+                    document.getElementById("ad-close-btn").style.display = "block";
+                }
+            }, 1000);
+        }
+
+        function closeAdModal() {
+            document.getElementById("ad-modal").classList.remove("show");
+        }
+
+        init();
+    </script>
+</body>
+</html>
